@@ -2,7 +2,7 @@
 
 Analysis code for:
 
-> Nakayama, T. & Yoshimura, T. A single-nucleus multiome atlas of gene expression and chromatin accessibility in the medaka pituitary. *Scientific Data* (submitted).
+> Nakayama, T. & Yoshimura, T. A single-nucleus multiome atlas of gene expression and chromatin accessibility in the medaka pituitary.
 
 The dataset is single-nucleus multiome data (10x Genomics Chromium Single Cell Multiome ATAC + Gene Expression) from the pituitaries of 30 adult female medaka (*Oryzias latipes*). After quality control it contains 6,357 nuclei in 24 populations. The scripts start from the Cell Ranger ARC 2.0.2 outputs and produce the analysed Seurat/Signac object, the tables in the Zenodo record, and the figures and tables of the article.
 
