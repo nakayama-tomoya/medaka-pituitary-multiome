@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and the dataset."
+title: "medaka-pituitary-multiome: analysis code for a single-nucleus multiome atlas of the medaka pituitary"
+type: software
+authors:
+  - family-names: Nakayama
+    given-names: Tomoya
+    affiliation: Nagoya University
+  - family-names: Yoshimura
+    given-names: Takashi
+    affiliation: Nagoya University
+repository-code: "https://github.com/nakayama-tomoya/medaka-pituitary-multiome"
+license: MIT
+references:
+  - type: dataset
+    title: "A single-nucleus multiome atlas of gene expression and chromatin accessibility in the medaka pituitary: data and analysis files"
+    authors:
+      - family-names: Nakayama
+        given-names: Tomoya
+      - family-names: Yoshimura
+        given-names: Takashi
+    doi: 10.5281/zenodo.23939923
