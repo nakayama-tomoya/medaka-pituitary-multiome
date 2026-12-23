@@ -1,0 +1,13 @@
+## 03d: ATAC processing (MACS3 peaks -> TF-IDF -> LSI) in a separate process
+source("scripts/00_config.R")
+cnt <- readRDS(file.path(OUT, "03b_peak_counts.rds"))
+cells <- colnames(cnt)
+pa <- CreateChromatinAssay(cnt, fragments = FRAG, validate.fragments = FALSE, annotation = readRDS(file.path(OUT, "annotation_signac.rds")))
+so <- CreateSeuratObject(pa, assay = "peaks")
+rm(cnt, pa); invisible(gc())
+so <- FindTopFeatures(so, min.cutoff = "q5") |> RunTFIDF() |> RunSVD(n = 50)
+dc <- DepthCor(so, n = 10); ggsave(file.path(OUT, "03d_lsi_depth_correlation.png"), dc, width = 5, height = 3.5)
+print(round(cor(Embeddings(so, "lsi")[, 1:5], so$nCount_peaks), 2))
+so <- RunUMAP(so, reduction = "lsi", dims = 2:30, reduction.name = "umap.atac", reduction.key = "atacUMAP_", verbose = FALSE)
+saveRDS(list(peaks = so[["peaks"]], lsi = so[["lsi"]], umap = so[["umap.atac"]]), file.path(OUT, "03d_atac_lsi.rds"))
+cat("LSI done\n")

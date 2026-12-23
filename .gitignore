@@ -1,0 +1,8 @@
+data/
+results/
+figures/
+zenodo_upload/
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
